@@ -37,7 +37,7 @@ export default function WhiteboardEditor() {
   async function handleSave() {
     if (!editor) return;
 
-    const snap = editor.getSnapshot(); // v4.2 → THIS WORKS!
+    const snap = editor.getSnapshot();
 
     await fetch(`/api/projects/${id}/whiteboards/${wb}`, {
       method: "PATCH",
@@ -92,7 +92,7 @@ export default function WhiteboardEditor() {
             setEditor(ed);
 
             if (snapshot) {
-              ed.loadSnapshot(snapshot); // v4.2 → THIS WORKS!
+              ed.loadSnapshot(snapshot);
             }
           }}
         />

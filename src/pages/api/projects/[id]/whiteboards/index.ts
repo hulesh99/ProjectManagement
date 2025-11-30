@@ -23,7 +23,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(403).json({ error: "no access" });
   }
 
-  // GET → List whiteboards
   if (req.method === "GET") {
     const whiteboards = await prisma.whiteboard.findMany({
       where: { projectId },
@@ -33,7 +32,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.json({ whiteboards });
   }
 
-  // POST → Create a new whiteboard
   if (req.method === "POST") {
     const { name } = req.body;
     if (!name) return res.status(400).json({ error: "name required" });
@@ -42,7 +40,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       data: {
         name,
         projectId,
-        data: JSON.stringify({}), // empty TLDraw document initially
+        data: JSON.stringify({}),
       },
     });
 

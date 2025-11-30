@@ -105,9 +105,7 @@ export default function ProjectsPage() {
                   <h3 className="text-lg font-semibold text-slate-900">{p.name}</h3>
                 </div>
 
-                {/* BOTTOM ACTION BUTTONS */}
                 <div className="mt-6 flex justify-between border-t pt-4 text-slate-500">
-                  {/* Edit */}
                   <button
                     onClick={async (e) => {
                       e.stopPropagation();
