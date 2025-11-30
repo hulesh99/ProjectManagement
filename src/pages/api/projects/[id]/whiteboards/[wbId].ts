@@ -43,5 +43,22 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.json({ ok: true, updated });
   }
 
+  if (req.method === "DELETE") {
+    // Make sure whiteboard belongs to the project
+    const whiteboard = await prisma.whiteboard.findUnique({
+      where: { id: wbId },
+    });
+
+    if (!whiteboard || whiteboard.projectId !== projectId) {
+      return res.status(404).json({ error: "whiteboard not found" });
+    }
+
+    await prisma.whiteboard.delete({
+      where: { id: wbId },
+    });
+
+    return res.json({ ok: true });
+  }
+
   return res.status(405).json({ error: "method not allowed" });
 }

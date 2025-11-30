@@ -19,7 +19,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     });
   }
 
-  // Set login cookie
   res.setHeader("Set-Cookie",
     cookie.serialize("tldraw_user", String(user.id), {
       httpOnly: true,

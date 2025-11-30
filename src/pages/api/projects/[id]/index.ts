@@ -24,5 +24,38 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     orderBy: { createdAt: "asc" },
   });
 
+  if (req.method === "PUT") {
+    if (!isOwner) return res.status(403).json({ error: "only owner can edit project" });
+
+    const { name, description } = req.body;
+    if (!name) return res.status(400).json({ error: "name is required" });
+
+    const updated = await prisma.project.update({
+      where: { id: projectId },
+      data: {
+        name,
+        description: description ?? project.description,
+      },
+    });
+
+    return res.json({ project: updated });
+  }
+
+  if (req.method === "DELETE") {
+    if (!isOwner) return res.status(403).json({ error: "only owner can delete project" });
+
+    try {
+      await prisma.whiteboard.deleteMany({ where: { projectId } });
+      await prisma.projectShare.deleteMany({ where: { projectId } });
+
+      await prisma.project.delete({ where: { id: projectId } });
+
+      return res.json({ ok: true });
+    } catch (err) {
+      console.error("Delete error:", err);
+      return res.status(500).json({ error: "failed to delete project" });
+    }
+  }
+
   return res.json({ project, whiteboards });
 }
