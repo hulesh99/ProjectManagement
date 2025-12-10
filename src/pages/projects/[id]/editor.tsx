@@ -22,6 +22,13 @@ export default function WhiteboardEditor() {
     }
   }, [router.isReady]);
 
+  
+  // Ensure snapshot is applied even if it arrives after the editor mounts
+  useEffect(() => {
+    if (editor && snapshot && typeof editor.loadSnapshot === "function") {
+      editor.loadSnapshot(snapshot);
+    }
+  }, [editor, snapshot]);
 
   async function loadWhiteboard() {
     const res = await fetch(`/api/projects/${id}/whiteboards/${wb}`);
