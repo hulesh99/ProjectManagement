@@ -17,9 +17,11 @@ export default function WhiteboardEditor() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!id || !wb) return;
-    loadWhiteboard();
-  }, [id, wb]);
+    if (router.isReady) {
+      loadWhiteboard();
+    }
+  }, [router.isReady]);
+
 
   async function loadWhiteboard() {
     const res = await fetch(`/api/projects/${id}/whiteboards/${wb}`);
